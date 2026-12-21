@@ -1,0 +1,93 @@
+
+/* Final practicum, scoped to its private classroom panel. */
+.fp{overflow-wrap:anywhere}
+.fp .primary,.fp .secondary{white-space:normal}
+.fpSteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:26px}
+.fpSteps button{border-bottom:3px solid var(--green);font-weight:550;font-size:.925rem;color:var(--green);padding:10px 0}
+.fpSteps button[aria-current]{color:var(--accent);border-color:var(--accent);background:var(--tint);border-radius:9px 9px 0 0}
+.fpSteps button:disabled{color:var(--muted);border-color:var(--border);opacity:1}
+.fpSteps svg{margin-right:4px}
+#fpTask{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);outline:none}
+.fpBrief,.fpIncident,.fpProjection,.fpTuner{padding:clamp(16px,2.2vw,30px);border-radius:14px;background:var(--soft)}
+.fpBrief{background:linear-gradient(110deg,var(--soft),var(--tint)),radial-gradient(#9980df3b 1px,transparent 1.5px) right / 18px 18px}
+.fpBrief h2{max-width:36em;line-height:1.28;font-size:clamp(1.3rem,2.3vw,2rem);margin-top:14px}
+.fpBrief p,.fpIncident p{margin-top:12px;max-width:85ch}
+.fpQuestion{margin:0;padding:0;border:0;min-width:0}
+.fpQuestion legend{display:block;padding:0;font-weight:600;font-size:1.04rem;margin-bottom:6px}
+.fpQuestion button,.fpTicket button{background:var(--surface);padding:14px 16px;border:1px solid var(--border);border-radius:10px;text-align:left;line-height:1.5}
+.fpQuestion button{display:flex;gap:12px;width:100%;margin-top:10px;align-items:baseline}
+.fpQuestion button svg{color:var(--muted);align-self:flex-start;margin-top:3px}
+.fpQuestion button:hover,.fpTicket button:hover,.fp [aria-pressed=true]{border-color:var(--accent)}
+.fp [aria-pressed=true]{background:var(--tint)}
+.fp [aria-pressed=true] svg,.fpID,.fp #fpCut{color:var(--accent)}
+.fpFooter{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid var(--border)}
+#fpHint{flex:1}
+.fpTicket,.fpChartRow{display:grid;align-items:center;gap:14px;border-top:1px solid var(--border);padding:14px 0}
+.fpTicket{grid-template-columns:auto 1fr auto}
+.fpID{font:500 .9rem Mono,monospace}
+.fpTicket [role=group]{display:flex;gap:6px}
+.fpTicket button{font-size:.925rem;padding:9px 13px}
+.fpTicket button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.fpTuner{display:grid;align-items:center;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fpTuner label:last-child{display:flex;gap:12px;align-items:center}
+.fpTuner input{accent-color:var(--violet);cursor:pointer}
+.fpTuner input[type=checkbox]{flex:none;margin:0}
+.fpTuner input[type=range]{display:block;padding:0;height:26px}
+.fpTuner output{font:600 1.2rem Mono,monospace;float:right}
+.fpMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:20px}
+.fpMetrics>div{padding:clamp(12px,1.7vw,24px)}
+.fpMetrics>div+div{border-left:1px solid var(--border)}
+.fpMetrics strong{font:600 clamp(1.28rem,2.3vw,2.1rem) Space,Inter,sans-serif;display:block;margin:6px 0}
+.fpGood{color:var(--green)}
+.fpBad{color:var(--red)}
+.fpChartRow{grid-template-columns:auto minmax(0,2fr) minmax(90px,1fr) 32px 90px}
+.fpChartRow b{font-size:.94rem;font-weight:550}
+.fpTrack{background:var(--soft);height:10px;border-radius:4px;position:relative}
+.fpTrack span{display:block;border-radius:inherit;background:linear-gradient(90deg,var(--violet),var(--accent));height:100%}
+.fpTrack i{position:absolute;height:24px;width:2px;top:-7px;background:var(--text)}
+.fpTimeline{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.fpTimeline>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;background:var(--soft);border-radius:10px;padding:12px 0;font-size:.875rem}
+.fpIncident{border-left:3px solid var(--red)}
+.fpIncident h3{color:var(--red)}
+.fpProjection>div{display:grid;grid-template-columns:115px minmax(0,1fr) 68px;gap:12px;align-items:center;margin-bottom:14px}
+.fpProjection i{height:15px;background:var(--accent);border-radius:4px}
+.fpProjection>div+div i{background:var(--green)}
+#fpTask textarea{margin-top:8px}
+.fpScore{display:flex;align-items:center;gap:24px}
+.fpScore h2{margin:8px 0}
+.fpRing{height:128px;aspect-ratio:1;flex:none;border-radius:50%;background:conic-gradient(var(--accent) var(--fp-grade),var(--soft) 0);display:grid;place-items:center}
+.fpRing b{background:var(--panel);width:calc(100% - 16px);aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:50%;font:650 2.1rem Space,Inter,sans-serif}
+.fpBreakdown>div{border-top:1px solid var(--border);padding:16px 0}
+.fpBreakdown .bar{margin:10px 0 0}
+.fpBreakdown p{margin:12px 0 0}
+.fpText{white-space:pre-wrap}
+@media(max-width:920px),(min-width:1021px) and (max-width:1150px){
+ .fpTimeline{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ .fpSteps{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:20px;gap:4px}
+ .fpSteps button{font-size:.875rem}
+ .fpTicket{grid-template-columns:auto minmax(0,1fr);align-items:start;gap:9px}
+ .fpTicket [role=group]{grid-column:2}
+ .fpTicket button{flex:auto;text-align:center}
+ .fpChartRow{grid-template-columns:auto 1fr 28px 80px;gap:10px}
+ .fpChartRow div:nth-child(2){grid-column:2/-1}
+ .fpChartRow .fpTrack{grid-column:2}
+ .fpTuner{grid-template-columns:minmax(0,1fr);gap:14px}
+ .fpScore{align-items:start;flex-direction:column;gap:14px}
+ .fpFooter #fpHint:not(:empty){order:-1;flex-basis:100%}
+ .fpFooter .primary{flex:1}
+ .fpMetrics>div{padding:10px 7px}
+ .fpMetrics strong svg{display:none}
+ .fpProjection>div{grid-template-columns:1fr auto;gap:6px}
+ .fpProjection i{grid-column:1/-1;grid-row:2}
+ .fpQuestion button{padding-inline:12px}
+}
+@media(max-width:440px){
+ .fpMetrics{grid-template-columns:minmax(0,1fr)}
+ .fpMetrics>div+div{border-left:0;border-top:1px solid var(--border)}
+ .fpMetrics>div{display:grid;align-items:center;grid-template-columns:1fr auto;column-gap:8px;padding:9px 12px}
+ .fpMetrics strong{grid-column:2;grid-row:1/3}
+ .fpTimeline>div{padding:8px 0;font-size:.81rem}
+ .fp .primary,.fp .secondary{padding-inline:12px}
+}

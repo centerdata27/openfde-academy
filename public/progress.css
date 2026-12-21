@@ -1,0 +1,66 @@
+/* Completed lessons, separate from the XP level in the sidebar. */
+.pathProgress{
+ display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+ align-items:center;gap:clamp(18px,2.35vw,38px);padding:18px clamp(20px,2.1vw,32px);
+ margin:18px 0 22px;background:linear-gradient(110deg,var(--tint),transparent 62%),var(--panel)
+}
+.learningMeter,.meterOverview{min-width:0;font-variant-numeric:tabular-nums}
+.meterInfo,.meterFoot,.progressNext{display:flex;align-items:center}
+.meterInfo{gap:12px}
+.meterInfo strong{font-size:1.03rem;letter-spacing:-.02em;font-weight:600}
+.meterInfo b{margin-left:auto;color:var(--accent);font:650 1.38rem/1.2 Space,Inter,sans-serif}
+.meterInfo small{font-size:.87rem}
+.meterRail{position:relative;overflow:hidden;background:color-mix(in srgb,var(--muted) 24%,transparent);border-radius:20px;height:10px;margin-top:10px}
+.meterRail span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8159ff 0%,#ae85ff 56%,#63d5ec 100%)}
+.light .meterRail span{background:linear-gradient(90deg,#582ad2,#8255ea 62%,#087eaa)}
+.finishedMeter b{color:var(--green)}
+.finishedMeter .meterRail span{background:linear-gradient(90deg,#258eba,var(--green))}
+.meterFoot{justify-content:space-between;gap:8px;margin-top:10px}
+.meterFoot small,.meterFoot .textlink{font-size:.84rem}
+.meterFoot .textlink{gap:4px}
+.progressNext{gap:14px;padding:12px 0 12px clamp(18px,2vw,32px);border-left:1px solid var(--border);min-width:0}
+.progressNext small{font-size:.83rem;line-height:1.5}
+.progressNext b{display:block;font-weight:580;line-height:1.4;margin-top:3px;overflow-wrap:anywhere}
+.progressNext>svg{color:var(--muted)}
+.progressNext:hover b,.progressNext:hover>svg{color:var(--accent)}
+.lessonHeading{margin-bottom:18px}
+.lessonMeters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(25px,4vw,62px);margin-bottom:13px}
+.lessonMeters .meterInfo strong{font-size:.92rem}
+.lessonMeters .meterInfo b{font-size:1rem}
+.lessonMeters .meterInfo small{font-size:.83rem}
+.lessonMeters .meterRail{height:7px;margin-top:8px}
+.lessonMeters .learningMeter:last-child .meterRail::after{
+ content:'';position:absolute;inset:0;
+ background:linear-gradient(to right, transparent calc(100% - 3px),var(--bg) 0) 0 0 / calc((100% + 3px)/3) 100%
+}
+.lessonMeters.justCompleted .meterRail span{animation:completeStep .46s ease-out both}
+@keyframes completeStep{from{filter:brightness(1.35);width:var(--previous)}to{filter:brightness(1)}}
+@media(max-width:850px){
+ .pathProgress{grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:18px}
+ .progressNext{gap:10px}
+ .meterInfo{gap:8px}
+}
+@media(max-width:740px){
+ .pathProgress{grid-template-columns:minmax(0,1fr);gap:13px;padding:17px 18px}
+ .progressNext{border-left:0;border-top:1px solid var(--border);padding:14px 0 0;gap:12px}
+ .progressNext .boxIcon{width:40px;height:40px}
+ .lessonMeters{gap:12px;grid-template-columns:minmax(0,1fr);margin-bottom:10px}
+ .lessonMeters .meterRail{height:6px;margin-top:5px}
+ .lessonMeters .meterInfo{gap:10px}
+ .lessonMeters .meterInfo strong{font-size:.87rem}
+ .lessonMeters .meterInfo small{font-size:.8rem}
+}
+@media(max-width:460px){
+ .pathProgress .meterInfo{display:grid;grid-template-columns:1fr auto;gap:2px 6px}
+ .pathProgress .meterInfo b{grid-column:2;grid-row:1 / 3;font-size:1.45rem}
+ .pathProgress .meterInfo small{grid-column:1;grid-row:2}
+ .meterFoot{flex-wrap:wrap}
+ .meterFoot small,.meterFoot .textlink{font-size:.8rem}
+ .progressNext b{font-size:.93rem}
+ .progressNext small{font-size:.78rem}
+}
+@media(max-width:350px){
+ .lessonMeters .meterInfo{gap:6px;flex-wrap:wrap}
+ .lessonMeters .meterInfo strong{font-size:.81rem}
+ .lessonMeters .meterInfo small{font-size:.76rem}
+}

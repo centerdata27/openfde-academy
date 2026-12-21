@@ -1,0 +1,70 @@
+.careerHero{display:flex;justify-content:space-between;align-items:center;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#100f26 0%,#171033ef 43%,#2012558a 78%,#0a1424ee),url('/assets/horizon.webp') 50% 29%/cover;color:white;border:1px solid #a894fc4a;border-radius:22px;padding:clamp(26px,3.6vw,58px);gap:26px}
+.careerHero:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(#b6a1ff55 1px,transparent 1px) 0 0/20px 20px;mask-image:linear-gradient(90deg,transparent 15%,black)}
+.careerHero h1{font-size:clamp(2.6rem,4vw,4.6rem);margin:10px 0 12px;letter-spacing:-.055em}
+.careerHero p{color:#e0dff0;max-width:50ch;font-size:1.05rem}
+.careerHero .secondary{background:#18162e;border:1px solid #635e89}
+.careerHero .actions{margin-top:20px}
+.careerGauge{width:clamp(190px,21vw,272px);margin-right:4%;aspect-ratio:1;position:relative;display:grid;place-items:center;flex:none}
+.careerGauge svg{position:absolute;inset:0;width:100%;filter:drop-shadow(0 0 14px #7c67f69c)}
+.careerGauge div{text-align:center;position:relative}
+.careerGauge b{font:650 clamp(2.6rem,4.6vw,4.6rem)/1 Space,sans-serif;letter-spacing:-.08em}
+.careerGauge span{font-size:.33em;margin-left:5px;letter-spacing:-.04em;color:#d5d1fc}
+.careerGauge small{color:#ece6ff;margin-top:6px;letter-spacing:.03em}
+.careerGrid{gap:16px}
+.careerTile{display:block;padding:clamp(19px,1.7vw,28px);position:relative;background:linear-gradient(138deg,color-mix(in srgb,var(--hue) 7%,transparent),transparent 65%),var(--panel)}
+.careerTile:hover,.homeCareer:hover{transform:translateY(-2px)}
+.careerTile .boxIcon{background:color-mix(in srgb,var(--hue) 14%,transparent);color:var(--hue)}
+.light .careerTile .boxIcon{background:color-mix(in srgb,var(--hue) 23%,transparent);color:color-mix(in srgb,var(--hue) 47%,#080e23)}
+.careerTile small{font-size:.875rem;text-align:right}
+.careerTile small svg{color:var(--green)}
+.careerTile h3{margin:18px 0 8px;font-size:clamp(1.2rem,1.55vw,1.48rem)}
+.careerTile p{line-height:1.5}
+.careerReport{margin-top:18px;padding-block:6px}
+.careerReport a{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,29%) 24px;align-items:center;gap:22px;padding-block:17px}
+.careerReport a+a{border-top:1px solid var(--border)}
+.careerReport a:hover b{color:var(--accent)}
+.careerReport small{margin-top:3px}
+.careerReport svg{color:var(--accent)}
+.careerMeter{text-align:right}
+.careerMeter small{font-variant-numeric:tabular-nums}
+.careerNote{margin-top:14px;max-width:86ch}
+.careerTools,.careerFeedback .actions{flex-wrap:wrap}
+.readinessTest{max-width:850px;margin:0 auto;padding:clamp(22px,3vw,50px)}
+.readinessTest .bar{margin:14px 0 28px}
+.readinessTest .option[aria-pressed="true"]{border-color:var(--accent);background:var(--tint)}
+.readinessTest .option[aria-pressed="true"] b{background:#7953ea;color:#fff}
+.readinessTest .option{overflow-wrap:anywhere;min-width:0}
+.readinessTest h2{line-height:1.4;font-size:clamp(1.25rem,2vw,1.65rem)}
+.readinessTest .section{margin-bottom:0}
+.readinessTest>.textlink{margin-top:18px}
+.careerFeedback{display:flex;gap:26px;align-items:center;background:linear-gradient(120deg,var(--tint),transparent 72%),var(--panel)}
+.careerFeedback p,.assessmentReview p,.assessmentReview b{display:block;margin-top:12px}
+.careerFeedback .actions,.assessmentReview .actions{margin-top:18px}
+.assessmentMark{color:var(--accent);font-weight:550;white-space:nowrap}
+.assessmentMark strong{font:650 3.6rem/1 Space,sans-serif;letter-spacing:-.07em}
+.assessmentReview summary{font-weight:600;cursor:pointer}
+.assessmentReview summary svg{margin-right:8px;color:var(--accent)}
+.assessmentReview b,.assessmentReview p{overflow-wrap:anywhere}
+.weekCareer{white-space:normal}
+#sidebar a[href="#career"] svg,#sidebar a[href="#instructor"] svg{color:var(--accent)}
+#sidebar{scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+@media(max-width:1160px){.careerGauge{margin-right:0}.careerGauge b{font-size:2.8rem}.careerHero{gap:8px}}
+@media(max-width:740px){
+ .careerHero{display:grid;grid-template-columns:minmax(0,1fr) 110px;padding:21px;gap:0}
+ .careerHero>div:first-child{display:contents}
+ .careerHero .pathLabel{grid-area:1/1;align-self:end}
+ .careerHero h1{grid-area:2/1;font-size:clamp(2rem,6.5vw,2.8rem);align-self:start}
+ .careerHero p,.careerHero .actions{grid-column:1/-1}
+ .careerHero p{margin-top:10px;font-size:1rem}
+ .careerGauge{grid-area:1/2/3/3;width:110px}
+ .careerGauge b{font-size:2.15rem}
+ .careerGauge small{display:none}
+ .careerHero a.primary{white-space:normal}
+ .careerReport a{grid-template-columns:minmax(0,1fr) 24px;gap:10px}
+ .careerMeter{grid-area:2/1/3/-1;display:flex;align-items:center;gap:12px}
+ .careerFeedback{display:block}
+ .assessmentMark{margin-bottom:15px}
+ .lessonCoach span{display:none}
+}
+@media(max-width:475px){.careerGauge{width:94px}.careerHero{grid-template-columns:minmax(0,1fr) 94px;padding:18px}.careerHero .pathLabel{letter-spacing:.04em}.careerHero .actions a{width:100%}.careerHero .pathLabel svg{display:none}.careerHero h1{font-size:1.9rem}.careerGauge b{font-size:1.8rem}.careerGrid .between{flex-wrap:wrap}.careerHero .actions a{padding-inline:8px}.readinessTest{padding:16px}.readinessTest .between{flex-wrap:wrap}}
+

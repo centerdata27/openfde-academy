@@ -1,0 +1,56 @@
+/* Project cards, scorecards and the live app tracker */
+.projectTracker{display:grid;grid-template-columns:1.4fr 1fr 1fr;align-items:center;gap:clamp(18px,3vw,42px);background:linear-gradient(114deg,var(--tint),transparent 62%),var(--panel)}
+.projectTracker p{margin-top:7px}
+.projectTracker .bar{margin:12px 0 9px;height:8px}
+.projectTracker b,.projectCard b,.projectStudio .between b{font-size:.94rem;color:var(--accent)}
+.projectCard{display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.projectCard:hover{transform:translateY(-2px)}
+.projectCard h3{margin:19px 0 9px}
+.projectCard p{margin-bottom:20px}
+.projectCard .between:last-child{margin-top:auto;border-top:1px solid var(--border);padding-top:16px}
+.projectGood,.projectCard .projectGood{color:var(--green)}
+.projectImprove,#projectUrlError{color:var(--red)}
+.projectStudio{max-width:900px}
+#projectSteps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;scroll-margin-top:22px}
+#projectSteps button{flex:1;padding:10px 8px}
+#projectSteps [aria-current]{color:var(--accent);border-color:var(--accent);background:var(--tint)}
+#projectWork{outline:none}
+#projectWork,#projectWork form{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+#projectWork .panel{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;justify-items:start}
+#projectWork .panel>:is(p,small,textarea,form,fieldset,input,.between,.projectResults,.projectFeedback,.projectPick,.notice,details){width:100%;margin:0;min-width:0}
+#projectWork .actions{margin:3px 0 0;gap:12px}
+#projectWork .primary,#projectWork .secondary{white-space:normal}
+#projectWork .notice .textlink{overflow-wrap:anywhere;max-width:100%;display:inline}
+#projectWork .notice p{margin:10px 0}
+#projectWork fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
+#projectWork legend{padding:0 0 15px;white-space:normal}
+#projectWork textarea,#projectWork input,#projectWork label{font-size:1rem}
+#projectWork .projectPick{display:flex;align-items:flex-start;gap:12px;cursor:pointer;line-height:1.6;font-weight:450;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+#projectWork .projectPick:has(:checked){background:var(--tint);border-color:var(--accent)}
+#projectWork .projectPick input{accent-color:var(--violet);margin:4px 0 0;flex:none;width:18px;height:18px;padding:0}
+#projectWork .projectResults{display:grid;gap:14px}
+#projectWork .projectResults label{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(140px,28%);gap:18px}
+#projectWork .projectResults input{margin:0}
+#projectWork .projectSummary{display:flex;align-items:center;gap:24px}
+.projectSummary h2{margin:6px 0 10px}
+.projectDial{width:118px;height:118px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--accent) var(--project-score),var(--soft) 0);flex:none}
+.projectDial span{display:grid;justify-items:center;align-content:center;width:calc(100% - 14px);height:calc(100% - 14px);background:var(--panel);border-radius:50%;font:650 2rem/1.1 Space,Inter,sans-serif}
+.projectDial small{font-family:Inter,sans-serif}
+.projectFeedback{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:14px;border-top:1px solid var(--border);padding-top:16px;overflow-wrap:anywhere}
+.projectFeedback b{font:500 .92rem/1.6 Mono,monospace}
+.projectFeedback p{margin-top:5px}
+#projectUrlError:empty{display:none}
+#projectWork form>button{justify-self:start}
+@media(max-width:950px){
+ .projectTracker{grid-template-columns:1fr 1fr}
+ .projectTracker>div:first-child{grid-column:1/-1}
+}
+@media(max-width:650px){
+ #projectSteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #projectWork .projectSummary{flex-direction:column;align-items:flex-start;gap:14px}
+ #projectWork .projectResults label{grid-template-columns:1fr;gap:8px}
+ .projectFeedback{gap:9px}
+ .projectFeedback span{display:none}
+ .projectFeedback{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(max-width:530px){.projectTracker{grid-template-columns:1fr}}

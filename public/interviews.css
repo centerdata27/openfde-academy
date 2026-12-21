@@ -1,0 +1,81 @@
+/* Mock interviews */
+.ivGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ivCard{display:flex;flex-direction:column;background:radial-gradient(ellipse at 0 0,var(--tint),transparent 74%),var(--panel)}
+.ivCard h2{margin:25px 0 12px;font-size:clamp(1.35rem,1.8vw,1.7rem)}
+.ivCard p{margin-bottom:30px}
+.ivFoot{margin-top:auto}
+.ivFoot .primary,.ivFoot .secondary{width:100%;margin-top:18px}
+.ivFoot .cardProgress small{font-size:.875rem}
+.ivNote{display:flex;align-items:flex-start;gap:13px;margin:27px 0;padding:19px 0}
+.ivNote svg{margin-top:3px;color:var(--accent)}
+.ivNote p{max-width:84ch;margin-top:5px}
+.ivNote a{margin-top:10px}
+.ivWrap{max-width:950px;margin-inline:auto}
+.ivHeading{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:5px 0 28px}
+.ivHeading h1{font-size:clamp(1.9rem,3vw,2.6rem);outline:0}
+.ivHeading small{font-size:.94rem}
+.ivSteps{display:flex;gap:6px;margin-top:7px}
+.ivSteps i{flex:1;height:5px;background:var(--border);border-radius:5px}
+.ivSteps .ivDone{background:var(--green)}
+.ivSteps .ivActive{background:var(--accent)}
+.ivBody{padding:clamp(22px,3vw,42px)}
+.ivBody header{margin-bottom:28px}
+.ivBody h2{margin-bottom:12px}
+.ivBody h3,.ivResult h3{line-height:1.45;margin:11px 0}
+.ivAsk{color:var(--text);font-size:1.1rem;line-height:1.7;max-width:75ch}
+.ivSignal{margin:20px 0 10px;padding:18px;overflow-x:auto;background:var(--bg);border:1px solid var(--border);border-radius:10px;font-size:.93rem;line-height:1.85}
+.ivDraft,.ivLine{border-top:1px solid var(--border);margin-top:24px;padding-top:22px}
+.ivDraft .between{flex-wrap:wrap}
+.ivDraft textarea{margin:12px 0 3px;line-height:1.62}
+.ivSubmit{flex-wrap:wrap;margin-top:20px}
+.ivSaved{padding:16px 18px;background:var(--soft);margin-top:20px;border-radius:10px}
+.ivSaved p,.ivCompare p{white-space:pre-wrap;overflow-wrap:anywhere}
+.ivBody .option{font-size:1rem;line-height:1.6}
+.ivBody .option span{min-width:0;overflow-wrap:anywhere}
+.ivBody .notice p,.ivResult .notice p{color:var(--text);margin-top:7px}
+.ivCompare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ivCompare>div{background:var(--soft);padding:19px 21px;border-radius:12px}
+.ivCompare h3{font-size:1.06rem;margin-top:0}
+.ivCompare p{color:var(--text)}
+.ivCompare>div+div{background:var(--tint)}
+.ivChecks{display:grid;gap:9px;margin-top:18px}
+.ivChecks .row{padding:13px 15px;border:1px solid var(--border);border-radius:11px;font-size:1rem}
+.ivChecks label{cursor:pointer}
+.ivChecks label:has(input:checked){border-color:var(--accent);background:var(--tint)}
+.ivChecks input{flex:none;margin:0}
+.ivReport{display:grid;align-items:center;grid-template-columns:minmax(170px,1fr) minmax(0,1.8fr);gap:32px;background:linear-gradient(102deg,var(--tint),transparent 65%),var(--panel)}
+.ivScore{color:var(--muted);font-size:1.22rem}
+.ivScore span{color:var(--text);font:650 3.4rem/1.2 Space,Inter,sans-serif;letter-spacing:-.05em}
+.ivScore small{margin-top:5px}
+.ivReport .bar{margin-top:8px}
+.ivReport .bar+.between{margin-top:16px}
+.ivResult{padding:18px 22px}
+.ivResult summary{font-size:1.02rem}
+.ivResult h3{margin-top:22px}
+.ivResult .ivCompare h3{margin-top:0}
+.ivWrap .actions{flex-wrap:wrap}
+@media(max-width:1120px) and (min-width:1021px),(max-width:900px){
+ .ivGrid{grid-template-columns:minmax(0,1fr)}
+ .ivCard p{margin-bottom:17px}
+ .ivCard h2{margin-top:17px}
+ .ivFoot{display:flex;align-items:center;gap:28px}
+ .ivFoot .cardProgress{flex:1}
+ .ivFoot .primary,.ivFoot .secondary{margin:0;width:auto}
+}
+@media(max-width:720px){
+ .ivCompare,.ivReport{grid-template-columns:minmax(0,1fr)}
+ .ivReport{gap:20px}
+ .ivSignal{padding:12px;font-size:.875rem}
+ .ivResult,.ivCompare>div{padding:16px}
+}
+@media(max-width:500px){
+ .ivFoot{display:block}
+ .ivFoot .primary,.ivFoot .secondary{margin-top:17px;width:100%}
+ .ivSubmit .primary{width:100%}
+ .ivBody{padding:18px}
+ .ivBody .option{padding:13px 12px;align-items:flex-start;gap:10px}
+ .ivChecks .row{align-items:flex-start}
+ .ivChecks input{margin-top:4px}
+ .ivHeading{gap:12px}
+ .ivWrap .actions>*{width:100%}
+}

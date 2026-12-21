@@ -1,0 +1,19 @@
+/* Small browser previews inside the dark lesson console. */
+.webPreview{padding:14px 17px 17px;background:#171b2b;border-top:1px solid #32374d;color:#f7f5ff;color-scheme:dark;font-size:.93rem}
+.webPreview .webCaption{margin-bottom:9px;font-size:.78rem;letter-spacing:.055em;font-weight:650;color:#c9baff;text-transform:uppercase}
+.webPreview .webHeading{font:650 1.14rem/1.3 Space,Inter,sans-serif}
+.webPreview ul{margin:0;padding-left:1.3em;list-style:disc}
+.webPreview .webHeading+ul{margin-top:8px}
+.webPreview li::marker{color:#bbabff}
+.webPreview .webControls{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.webPreview button{background:#c8b8ff;color:#1b1238;font-weight:650;padding:8px 14px;border-radius:9px;min-height:42px}
+.webPreview button:enabled:hover{background:#e4daff}
+.webPreview button:disabled{margin-left:6px;opacity:1;background:#333950;color:#e1e3f9}
+.webPreview [role=status],.webPreview output{color:#87ecd3}
+.webPreview label{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.webPreview input[type=text]{width:8rem;max-width:100%;padding:8px 12px;background:#0d101d;border:1px solid #818aa8;font-size:1rem;color:#f7f5ff}
+.webPreview input[type=range]{display:block;accent-color:#bba2ff;cursor:pointer;min-height:30px;margin:4px 0 10px;padding:0;border:0;background:none}
+.webPreview input:focus,.webPreview button:focus-visible{outline:3px solid #d2bdff;outline-offset:3px}
+.webPreview .webCards{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.webPreview .webCards.stacked{grid-template-columns:1fr}
+.webPreview .webCards span{background:#292444;border:1px solid #716497;padding:7px 2px;border-radius:7px;text-align:center;font-size:.86rem}

@@ -1,0 +1,89 @@
+
+.authLinks{display:flex;align-items:center;justify-content:center;gap:20px;white-space:nowrap}
+.authLinks a{font-weight:575;font-size:.92rem}
+.authLinks .primary{min-height:38px;padding:8px 18px}
+.signinLink:hover{color:var(--accent)}
+.topend .authLinks{margin-left:2px}
+.profile.signed span{max-width:120px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:.91rem;color:var(--text)}
+#syncAlert:not([hidden]){display:flex;align-items:center;gap:15px;flex-wrap:wrap;color:var(--red);font-size:.93rem;padding:14px var(--gutter);border-bottom:1px solid var(--border)}
+.authView #sidebar,.authView #top,.authView #shade{display:none}
+.authView #body{margin:0}
+.authView #main{max-width:none;padding:0}
+.authScene{min-height:100vh;min-height:100dvh;display:flex;align-items:center;padding:clamp(24px,4vh,44px) clamp(32px,8vw,180px);
+ color-scheme:dark;--panel:#0e1020;--bg:#0b0d19;--text:#f6f6ff;--muted:#b5b7ce;--border:#373a50;--accent:#bba2ff;color:var(--text);
+ background:linear-gradient(90deg,#070912ed 0%,#0a0b1aa8 36%,#0709160a 72%),url('/assets/horizon.webp') 69% center / cover no-repeat,#0d1020}
+.authCard{width:min(462px,100%);min-width:0;overflow-wrap:anywhere;padding:clamp(26px,2.8vw,40px);border-radius:24px;background:#0f1121ed;border:1px solid #494862;box-shadow:0 24px 85px #0007;backdrop-filter:blur(18px)}
+.authTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}
+.authTop .iconbtn{margin-right:-5px}
+.authCard .brand{font-size:1.35rem;min-height:0;padding:0;width:max-content}
+.authCard .brand img{width:32px;height:32px;margin-right:9px}
+.authCard h1{font-size:clamp(1.8rem,2.6vw,2.35rem);letter-spacing:-.045em;margin:0 0 10px}
+.authCard p{line-height:1.55;margin-bottom:22px;font-size:1rem}
+.authContinue{width:100%;min-height:48px;font-size:.975rem}
+.profileFields{margin-bottom:22px}
+.profileFields>label{margin:14px 0 7px}
+.profileFields .copyGuest{display:flex;align-items:flex-start;gap:10px;font-size:.9rem}
+.profileFields .copyGuest small{font-weight:400;font-size:.83rem;margin-top:3px}
+.copyGuest input{margin:3px 0 0;flex:none}
+.authCard input::placeholder{color:#9296b2}
+.authCard .profileFields input:not([type=checkbox]),.authCard select{font-size:1rem;min-height:48px;padding-block:10px}
+.authCard input:not([type=checkbox]):focus,.authCard select:focus{outline:0;border-color:#b497ff;box-shadow:0 0 0 3px #9163ff30}
+.passwordField{position:relative}
+.passwordField #authPassword{padding-right:54px}
+.passwordField .iconbtn{position:absolute;top:50%;right:4px;transform:translateY(-50%);height:40px;width:42px}
+#passwordHint{margin-top:6px;font-size:.84rem}
+.authOr{display:flex;align-items:center;gap:15px;font-size:.85rem;color:var(--muted);margin:15px 0}
+.authOr:before,.authOr:after{content:"";height:1px;background-color:var(--border);flex:1}
+#googleButton{display:flex;justify-content:center;min-height:40px}
+#googleButton small{text-align:center}
+#accountForm[aria-busy] .googleOption{pointer-events:none;opacity:.65}
+#cookieWarning{font-size:.92rem;line-height:1.5;border:1px solid #b8a0fc66;background:#8461f71f;padding:12px 15px;border-radius:10px;margin:0 0 18px}
+.legacyProfile{font-size:.85rem;color:var(--muted);text-align:center;margin-top:12px}
+.legacyProfile summary{cursor:pointer;width:fit-content;margin:auto}
+.legacyProfile summary:hover{color:var(--text)}
+.legacyProfile small{margin:10px auto}
+.legacyProfile a{font-size:.875rem;gap:4px}
+.authSwitch{border-top:1px solid var(--border);margin-top:23px;padding-top:20px;text-align:center;font-size:.94rem}
+.guestReturn{display:flex;justify-content:center;font-size:.9rem;color:var(--muted);margin-top:15px}
+.guestReturn:hover{color:var(--text)}
+.authCard #authError:not(:empty){color:#ffb6b6;font-size:.93rem;margin-bottom:16px}
+.authView #toast{z-index:30}
+@media(max-width:1230px){
+ .guestMode .search{width:min(280px,28vw)}
+ .topend{gap:17px}
+ .topend .authLinks{gap:13px}
+ .profile.signed span{max-width:75px}
+}
+@media(max-width:1090px){
+ .topend .stat b span,.profile.signed span{display:none}
+ .topend{gap:14px}
+}
+@media(max-width:850px){
+ .guestMode .search{width:36px;border:none;background:transparent;padding:0;justify-content:center}
+ .guestMode .search span,.guestMode .search kbd{display:none}
+}
+@media(max-width:690px){
+ .authScene{padding:24px 16px;justify-content:center;align-items:center;background-position:73% center}
+ .authCard{padding:25px 22px;border-radius:19px}
+ .authTop{margin-bottom:20px}
+ .guestMode .topend .stat,.guestMode .divider{display:none}
+ .topend .authLinks{margin-left:0;gap:15px}
+ .topend .authLinks .primary{padding:8px 14px}
+ .topend .authLinks a{font-size:.875rem}
+}
+@media(max-width:345px){.guestMode .bell{display:none}}
+@media(max-height:760px){
+ .authScene{padding-block:18px}
+ .authCard{padding-block:24px}
+ .authTop,.authCard p{margin-bottom:16px}
+ .authSwitch{margin-top:18px;padding-top:16px}
+}
+
+.lessonPreview{display:flex;align-items:center;gap:14px;padding:15px 16px;margin:18px 0 24px;border:1px solid #554a7966;border-radius:12px;background:#8866ff10}
+.lessonPreview .boxIcon{width:38px;height:38px}
+.lessonPreview small{font-size:.81rem;margin-bottom:4px;color:#c0afff}
+.lessonPreview b{font-size:.96rem;font-weight:550;display:block;line-height:1.4}
+.lessonLock{background:var(--tint);color:var(--accent)}
+.guestMode .hero .primary svg{fill:none}
+.authCard .guestReturn{margin-top:16px}
+.authCard .guestReturn:hover{color:var(--accent)}
